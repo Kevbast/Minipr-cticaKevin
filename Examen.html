@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen</title>
+
+</head>
+<body>
+
+
+    <h1>Mini práctica QUERY</h1>
+
+    <select name="alumnos" id="selectcursos">
+        <option value="0">Seleccione curso</option>
+    </select>
+    <div id="alumnodetails">
+
+    </div>
+    <ul id="selectedalumnos"></ul>
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        let url="https://apiejemplos.azurewebsites.net/";
+        $(document).ready(function(){
+            console.log("cargando cursos...")
+            $.getJSON(url+"api/Alumnos/Cursos",function(data){
+                $.each(data,function(index,cursos){
+                    
+                    console.log(cursos);
+                    var option = $("<option>",{"text":cursos});
+                        $("#selectcursos").append(option);
+                })  
+            })//final getJSON
+
+            $("#selectcursos").change(function(){
+                console.log("curso seleccionado")
+                var curso= $(this).val();
+                console.log(curso);
+                loadAlumnos(curso)
+            })
+
+            //FUNCIÓN PARA VER LOS DATOS DE LOS ALUMNOS
+            $(document).on("click", ".btndetails", function(){
+            console.log("click en boton");
+            let idAlumn = Number($(this).val());//Como es una concatenación no sería necesario pasarlo a number
+            console.log(idAlumn);
+            var request="api/Alumnos/FindAlumno/"+idAlumn;
+            //petición get
+            var html="";
+            $.ajax({
+                url:url+request,
+                type:"GET",
+                success:function(data){
+                    console.log(data)
+                    html+="<h1> "+data.nombre+""+"</h1>"
+                    html+="<h2> IdAlumno:"+data.idAlumno+""+"</h2>"
+                    html+="<img src='"+data.imagen+"' style='with:150px ; height:150px '/>" 
+                    
+                    $("#alumnodetails").html(html)  
+                }
+            })
+           })
+            
+            
+        })
+
+        //CREAMOS FUNCIÓN PARA CARGAR LOS ALUMNOS
+        function loadAlumnos(curso){
+            var cursoselect=curso;
+            var request="api/Alumnos/FiltrarCurso/"+ cursoselect;
+            var html= "";
+            $.getJSON(url+request,function(data){
+            console.log("leyendo....")
+            $.each(data,function(index,alumn){
+                    html+="<li>"+alumn.nombre + alumn.apellidos;    
+                    html += " <button class='btndetails' value='"
+                        + alumn.idAlumno + "'>Details</button> ";  
+                    html+="</li>"
+                    
+                    })
+                $("#selectedalumnos").html(html);
+                
+           }) 
+   
+        }
+    </script>
+    
+</body>
+</html>
