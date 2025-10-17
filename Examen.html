@@ -52,8 +52,8 @@
                 type:"GET",
                 success:function(data){
                     console.log(data)
-                    html+="<h1> "+data.nombre+""+"</h1>"
-                    html+="<h2> IdAlumno:"+data.idAlumno+""+"</h2>"
+                    html+="<h1> "+data.nombre+" "+data.apellidos+"</h1>"
+                    html+="<h2> IdAlumno:"+data.idAlumno+"</h2>"
                     html+="<img src='"+data.imagen+"' style='with:150px ; height:150px '/>" 
                     
                     $("#alumnodetails").html(html)  
